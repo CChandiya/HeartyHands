@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribute Money - HeartyHands</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .payment-option {
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #f9f9f9;
+        }
+        .payment-option.selected {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    ❤️ <span>HeartyHands</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donate-food.html">Donate Food</a>
+                    <a href="donate-money.html">Donate Money</a>
+                    <a href="zero-waste.html">Zero Waste</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                </div>
+                <button class="btn btn-primary">Login / Register</button>
+            </nav>
+        </div>
+    </header>
+    
+    <section id="donate-money" class="donate-section" style="background-color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contribute Money</h2>
+                <p>Your financial support helps us provide meals to those in need</p>
+            </div>
+            <div class="donate-options">
+                <div class="donate-card">
+                    <h3>Make a Contribution</h3>
+                    <!-- IMPORTANT: Changed to div instead of form -->
+                    <div id="donation-form">
+                        <div class="form-group">
+                            <label for="amount">Amount to Sponsor (in ₹)</label>
+                            <input type="number" id="amount" name="amount" placeholder="Enter amount in rupees" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <div class="payment-options">
+                                <div class="payment-option selected" data-method="credit-card">Credit Card</div>
+                                <div class="payment-option" data-method="paypal">PayPal</div>
+                                <div class="payment-option" data-method="bank-transfer">Bank Transfer</div>
+                            </div>
+                            <input type="hidden" id="payment-method" name="payment-method" value="credit-card">
+                        </div>
+
+                        <!-- Credit Card Fields -->
+                        <div id="credit-card-fields" class="payment-method-fields">
+                            <div class="form-group">
+                                <label for="card-number">Card Number</label>
+                                <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                            <div style="display: flex; gap: 15px;">
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="expiry-date">Expiry Date</label>
+                                    <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Name on Card</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <!-- PayPal Fields -->
+                        <div id="paypal-fields" class="payment-method-fields hidden">
+                            <div class="form-group">
+                                <label>Scan the QR Code to Pay</label>
+                                <img src="images/QRScanner.png" alt="PayPal QR Code" style="width: 150px; height: 150px; display: block; margin: 10px auto;">
+                                <p>Amount to Pay: ₹<span id="paypal-amount">0</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Fields -->
+                        <div id="bank-transfer-fields" class="payment-method-fields hidden">
+                            <div class="form-group">
+                                <label for="recipient-name">Recipient's Name</label>
+                                <input type="text" id="recipient-name" name="recipient-name" placeholder="Enter recipient's name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bank-name">Bank Name</label>
+                                <input type="text" id="bank-name" name="bank-name" placeholder="Enter bank name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="account-number">Account Number</label>
+                                <input type="text" id="account-number" name="account-number" placeholder="Enter account number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ifsc-code">IFSC Code</label>
+                                <input type="text" id="ifsc-code" name="ifsc-code" placeholder="Enter IFSC code" required>
+                            </div>
+                        </div>
+
+                        <!-- IMPORTANT: Changed to button with direct onclick event -->
+                        <button id="donate-button" class="btn btn-primary" style="width: 100%;">Complete Donation</button>
+                    </div>
+                </div>
+                <div class="donate-card">
+                    <h3>Your Impact</h3>
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <div style="width: 60px; height: 60px; background-color: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <span style="font-size: 24px;">🍲</span>
+                            </div>
+                            <div>
+                                <h4>₹130 provides</h4>
+                                <p>1 nutritious meal</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <div style="width: 60px; height: 60px; background-color: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <span style="font-size: 24px;">🚚</span>
+                            </div>
+                            <div>
+                                <h4>₹17 covers</h4>
+                                <p>1 km of transport</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4>How Your Money Helps</h4>
+                    <p>Your contribution goes directly to:</p>
+                    <ul style="padding-left: 20px; margin-bottom: 20px;">
+                        <li>Purchasing fresh ingredients for meals</li>
+                        <li>Supporting food collection and distribution</li>
+                        <li>Maintaining food safety standards</li>
+                        <li>Expanding our reach to more communities</li>
+                    </ul>
+                    
+                    <div style="background-color: #E8F5E9; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Tax Benefits</h4>
+                        <p>All donations are tax-deductible. You will receive a receipt for your records immediately after donation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+        <script>
+        // Payment Method Selection
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const paymentMethodFields = document.querySelectorAll('.payment-method-fields');
+        const amountInput = document.getElementById('amount');
+        const paypalAmount = document.getElementById('paypal-amount');
+        const paymentMethodInput = document.getElementById('payment-method');
+
+        // IMPORTANT: Add direct redirect on button click
+        document.getElementById('donate-button').addEventListener('click', function() {
+            const amount = amountInput.value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid donation amount');
+                return;
+            }
+            
+            // Direct redirect to pay.html
+            window.location.href = 'pay.html';
+        });
+
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                // Add selected class to the clicked option
+                option.classList.add('selected');
+                // Hide all payment method fields
+                paymentMethodFields.forEach(field => field.classList.add('hidden'));
+                // Show the selected payment method fields
+                const method = option.getAttribute('data-method');
+                document.getElementById(`${method}-fields`).classList.remove('hidden');
+                // Update the hidden input with the selected payment method
+                paymentMethodInput.value = method;
+            });
+        });
+
+        // Update PayPal amount dynamically
+        amountInput.addEventListener('input', () => {
+            paypalAmount.textContent = amountInput.value || '0';
+        });
+    </script>
+</body>
+</html>

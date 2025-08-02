@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Food - HeartyHands</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    ❤️ <span>HeartyHands</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donate-food.html">Donate Food</a>
+                    <a href="donate-money.html">Donate Money</a>
+                    <a href="zero-waste.html">Zero Waste</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                </div>
+                <button class="btn btn-primary">Login / Register</button>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="donate-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Donate Food</h2>
+                <p>Share your surplus food with those who need it most</p>
+            </div>
+            <div class="donate-options">
+                <div class="donate-card">
+                    <h3>Food Donation Details</h3>
+                    <form onsubmit="window.location.href='schedule.html'; return false;">
+                        <div class="form-group">
+                            <label for="food-type">Type of Food</label>
+                            <select id="food-type">
+                                <option value="">Select food type</option>
+                                <option value="cooked">Cooked Meals</option>
+                                <option value="fresh">Fresh Produce</option>
+                                <option value="non-perishable">Non-Perishable Items</option>
+                                <option value="bakery">Bakery Items</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Approximate Quantity</label>
+                            <input type="text" id="quantity" placeholder="e.g., 5 meals, 3kg rice...">
+                        </div>
+                        <div class="form-group">
+                            <label for="expiry">Expiry/Best Before Date</label>
+                            <input type="date" id="expiry">
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-address">Pickup Address</label>
+                            <textarea id="pickup-address" rows="3" placeholder="Enter your complete address"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-date">Preferred Pickup Date</label>
+                            <input type="date" id="pickup-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-time">Preferred Pickup Time</label>
+                            <select id="pickup-time">
+                                <option value="">Select time slot</option>
+                                <option value="morning">9 AM - 12 PM</option>
+                                <option value="afternoon">12 PM - 3 PM</option>
+                                <option value="evening">3 PM - 6 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea id="notes" rows="3" placeholder="Any special instructions or information"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Schedule Donation</button>
+                    </form>
+                </div>
+                <div class="donate-card">
+                    <h3>Food Donation Guidelines</h3>
+                    <ul style="padding-left: 20px; margin-bottom: 20px;">
+                        <li>Ensure all food items are properly packaged</li>
+                        <li>Food must not be expired or spoiled</li>
+                        <li>Label food with ingredients for allergy information</li>
+                        <li>Non-perishable items should have at least 3 months validity</li>
+                        <li>Fresh produce should be clean and undamaged</li>
+                        <li>Cooked meals should be properly sealed and dated</li>
+                    </ul>
+                    <h4 style="margin: 20px 0 10px;">What We Accept:</h4>
+                    <p>✅ Packaged foods (within expiry date)<br>
+                    ✅ Fresh fruits and vegetables<br>
+                    ✅ Bakery items<br>
+                    ✅ Dairy products (unopened)<br>
+                    ✅ Cooked meals (properly stored)</p>
+                    
+                    <h4 style="margin: 20px 0 10px;">What We Cannot Accept:</h4>
+                    <p>❌ Expired items<br>
+                    ❌ Open packages<br>
+                    ❌ Home-canned goods<br>
+                    ❌ Alcohol-containing items<br>
+                    ❌ Items with damaged packaging</p>
+                    
+                    <div style="background-color: #E8F5E9; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Need Help?</h4>
+                        <p style="margin-bottom: 10px;">Contact our food donation team at:<br>
+                        📞 +91-6382423060 <br>
+                        ✉️ heartyhands@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <script src="script.js"></script>
+</body>
+</html>

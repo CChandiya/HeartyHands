@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribute Money - HeartyHands</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .invoice-section {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+        }
+        .invoice-section h4 {
+            margin-bottom: 15px;
+        }
+        .invoice-section p {
+            margin: 5px 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        #map {
+            height: 200px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    ❤️ <span>HeartyHands</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donate-food.html">Donate Food</a>
+                    <a href="donate-money.html">Donate Money</a>
+                    <a href="zero-waste.html">Zero Waste</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                </div>
+                <button class="btn btn-primary">Login / Register</button>
+            </nav>
+        </div>
+    </header>
+    
+    <section id="donate-money" class="donate-section" style="background-color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contribute Money</h2>
+                <p>Your financial support helps us provide meals to those in need</p>
+            </div>
+            <div class="donate-options">
+                <div class="donate-card">
+                    <h3>Make a Contribution</h3>
+                    <form id="donation-form">
+                        <div class="form-group">
+                            <label for="name">Name / Organization Name</label>
+                            <input type="text" id="name" placeholder="Enter your name or organization name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Contact Number</label>
+                            <input type="text" id="phone" placeholder="Enter your contact number">
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount to Sponsor (in ₹)</label>
+                            <input type="number" id="amount" placeholder="Enter amount in rupees">
+                        </div>
+                        <div class="form-group">
+                            <label for="charity">Select Charity</label>
+                            <select id="charity">
+                                <option value="Sai Sathyam Foundation Thiruveni Old Age Home">Sai Sathyam Foundation Thiruveni Old Age Home</option>
+                                <option value="Samuel Paul Old Age Home">Samuel Paul Old Age Home</option>
+                                <option value="Annai Trust">Annai Trust</option>
+                                <option value="Nirai Vazhvu Old Age Home">Nirai Vazhvu Old Age Home</option>
+                                <option value="SOS Children's Village Puducherry">SOS Children's Village Puducherry</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="calculate-btn">Calculate Plan</button>
+                    </form>
+                    <div id="map"></div>
+                    <div class="invoice-section" id="invoice-section">
+                        <h4>Donation Plan</h4>
+                        <p id="donor-name"></p>
+                        <p id="donor-phone"></p>
+                        <p id="total-amount"></p>
+                        <p id="meals-provided"></p>
+                        <p id="transport-distance"></p>
+                        <p id="food-cost">Food Preparation Cost: ₹0</p>
+                        <p id="transport-cost">Transport Cost: ₹0</p>
+                        <!-- Proceed for Payment Button -->
+                        <button type="button" class="btn btn-primary" id="proceed-btn" style="margin-top: 20px; display: none;">Proceed for Payment</button>
+                    </div>
+                </div>
+                <div class="donate-card">
+                    <h3>Your Impact</h3>
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <div style="width: 60px; height: 60px; background-color: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <span style="font-size: 24px;">🍲</span>
+                            </div>
+                            <div>
+                                <h4>₹130 provides</h4>
+                                <p>1 nutritious meal</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <div style="width: 60px; height: 60px; background-color: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <span style="font-size: 24px;">🚚</span>
+                            </div>
+                            <div>
+                                <h4>₹17 covers</h4>
+                                <p>1 km of transport</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4>How Your Money Helps</h4>
+                    <p>Your contribution goes directly to:</p>
+                    <ul style="padding-left: 20px; margin-bottom: 20px;">
+                        <li>Purchasing fresh ingredients for meals</li>
+                        <li>Supporting food collection and distribution</li>
+                        <li>Maintaining food safety standards</li>
+                        <li>Expanding our reach to more communities</li>
+                    </ul>
+                    
+                    <div style="background-color: #E8F5E9; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Tax Benefits</h4>
+                        <p>All donations are tax-deductible. You will receive a receipt for your records immediately after donation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Charity distances in km
+        const charityDistances = {
+            "Sai Sathyam Foundation Thiruveni Old Age Home": 7.2,
+            "Samuel Paul Old Age Home": 9.5,
+            "Annai Trust": 10.3,
+            "Nirai Vazhvu Old Age Home": 5.4,
+            "SOS Children's Village Puducherry": 15
+        };
+
+        // Charity coordinates (latitude, longitude)
+        const charityLocations = {
+            "Sai Sathyam Foundation Thiruveni Old Age Home": [11.9526, 79.7695], // Thattanchavady, Puducherry
+            "Samuel Paul Old Age Home": [11.9567, 79.8083], // Lawspet, Puducherry
+            "Annai Trust": [11.8775, 79.8145], // Ariyankuppam, Puducherry
+            "Nirai Vazhvu Old Age Home": [11.9338, 79.8083], // Nellithope, Puducherry
+            "SOS Children's Village Puducherry": [11.8526, 79.7852] // Pillayarkuppam, Puducherry
+        };
+
+        // Initialize the map
+        let map = L.map('map').setView([11.9338, 79.8083], 12); // Default to Puducherry
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Function to calculate the donation plan
+        function calculatePlan() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const charity = document.getElementById('charity').value;
+
+            const perMealCost = 130; // ₹130 per meal
+            const perKmCost = 17; // ₹17 per km
+
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid amount.");
+                return;
+            }
+
+            // Get the distance for the selected charity
+            const distance = charityDistances[charity];
+            const transportCost = Math.round(distance * perKmCost); // Round off transport cost
+            const remainingAmount = amount - transportCost;
+
+            // Calculate meals provided
+            const mealsProvided = Math.floor(remainingAmount / perMealCost);
+            const foodCost = Math.round(mealsProvided * perMealCost); // Round off food cost
+
+            // Display results
+            document.getElementById('donor-name').textContent = `Donor: ${name}`;
+            document.getElementById('donor-phone').textContent = `Contact: ${phone}`;
+            document.getElementById('total-amount').textContent = `Total Amount: ₹${Math.round(amount)}`; // Round off total amount
+            document.getElementById('meals-provided').textContent = `Meals Provided: ${mealsProvided}`;
+            document.getElementById('transport-distance').textContent = `Transport Distance: ${distance} km`;
+            document.getElementById('food-cost').textContent = `Food Preparation Cost: ₹${foodCost}`;
+            document.getElementById('transport-cost').textContent = `Transport Cost: ₹${transportCost}`;
+
+            // Show invoice section and proceed button
+            document.getElementById('invoice-section').style.display = 'block';
+            document.getElementById('proceed-btn').style.display = 'block';
+
+            // Update the map with the selected charity's location
+            const coordinates = charityLocations[charity];
+            map.setView(coordinates, 12); // Zoom to the selected charity
+            L.marker(coordinates).addTo(map)
+                .bindPopup(charity)
+                .openPopup();
+        }
+
+        // Attach the calculatePlan function to the button click event
+        document.getElementById('calculate-btn').addEventListener('click', calculatePlan);
+
+        // Proceed for Payment button functionality
+        document.getElementById('proceed-btn').addEventListener('click', function () {
+            // Redirect to donate-money.html
+            window.location.href = "donate.html";
+        });
+    </script>
+</body>
+</html>
